@@ -1,0 +1,11 @@
+node_modules/
+data/
+uploads/*
+!uploads/.gitkeep
+android/build/
+*.keystore
+*.jks
+downloads/*.idsig
+.env
+.DS_Store
+*.log

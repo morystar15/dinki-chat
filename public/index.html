@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="whatsapp-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dinki Chat — محادثة ومكالمات فورية</title>
+  <meta name="description" content="Dinki Chat تطبيق محادثة ومكالمات صوتية ومرئية فورية بأسلوب عصري واقعي. جميع الحقوق محفوظة © 2026 عبدالرحمن سعد." />
+  <meta name="theme-color" content="#008069" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-top-brand">
+      <img src="./assets/logo-192.png" alt="Dinki Chat Logo" />
+      <span id="authTopName">Dinki Chat</span>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-hero">
+        <img src="./assets/logo-192.png" alt="Dinki Chat" class="auth-logo-big" />
+        <h1 id="authBrandTitle">مرحباً بك في Dinki</h1>
+        <p>تواصل فوري، مكالمات عالية الجودة، وأمان متكامل</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="auth-tab active" type="button">تسجيل الدخول</button>
+        <button id="tabRegisterBtn" class="auth-tab" type="button">إنشاء حساب جديد</button>
+      </div>
+
+      <div id="authError" class="auth-error hidden" style="margin: 0 24px 10px;"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="field-group">
+          <label for="loginIdentifier">اسم المستخدم أو رقم الهاتف</label>
+          <input id="loginIdentifier" class="field-input" type="text" placeholder="مثال: admin أو رقم الهاتف" autocomplete="username" required />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" class="field-input" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required />
+        </div>
+        <button id="loginSubmitBtn" class="btn-primary" type="submit">دخول إلى Dinki Chat</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="field-group">
+          <label for="regName">الاسم الكامل</label>
+          <input id="regName" class="field-input" type="text" placeholder="مثال: أحمد محمد" required />
+        </div>
+        <div class="field-group">
+          <label for="regUsername">اسم المستخدم (إنجليزي بدون مسافات)</label>
+          <input id="regUsername" class="field-input" type="text" placeholder="مثال: ahmed_eg" dir="ltr" required />
+        </div>
+        <div class="field-group">
+          <label for="regPhone">رقم الهاتف</label>
+          <input id="regPhone" class="field-input" type="tel" placeholder="+20 100 000 0000" dir="ltr" />
+        </div>
+        <div class="field-group">
+          <label for="regPassword">كلمة المرور</label>
+          <input id="regPassword" class="field-input" type="password" placeholder="4 أحرف على الأقل" autocomplete="new-password" required />
+        </div>
+        <button id="registerSubmitBtn" class="btn-primary" type="submit">إنشاء حساب والبدء فوراً</button>
+      </form>
+
+      <div id="authApkBar" class="auth-apk-bar hidden">
+        <div class="apk-meta">
+          <strong>تطبيق Dinki للأندرويد</strong>
+          <span>تحميل مباشر APK • الإصدار 1.0.0</span>
+        </div>
+        <a id="authApkLink" class="auth-apk-btn" href="/download/dinki-chat.apk" download="DinkiChat.apk">تحميل APK</a>
+      </div>
+
+      <div class="auth-footer">
+        <span id="authCopyright">جميع الحقوق محفوظة © 2026 <strong>عبدالرحمن سعد</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appWrapper" class="app-wrapper hidden">
+    <!-- Global Announcement Banner (Admin Controlled) -->
+    <div id="globalBanner" class="global-banner hidden">
+      <span id="globalBannerText"></span>
+      <button id="globalBannerClose" class="banner-close" type="button" title="إخفاء">✕</button>
+    </div>
+
+    <div id="appShell" class="app-shell">
+      <!-- Desktop Navigation Rail -->
+      <nav class="nav-rail" aria-label="التنقل الرئيسي">
+        <img src="./assets/logo-192.png" alt="Dinki" class="rail-logo" id="railLogoBtn" title="Dinki Chat" />
+        <button class="rail-btn active" data-tab="chats" title="الدردشات" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="railUnreadBadge" class="rail-badge hidden">0</span>
+        </button>
+        <button class="rail-btn" data-tab="status" title="الحالات والتحديثات" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="calls" title="المكالمات" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="groups" title="المجتمعات والمجموعات" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button id="railAdminBtn" class="rail-btn admin-btn hidden" title="لوحة المدير" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn" data-tab="settings" title="الإعدادات" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div id="railUserAvatar" class="rail-avatar-wrap" title="حسابي"></div>
+      </nav>
+
+      <!-- Sidebar Panel -->
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div class="sidebar-title-wrap">
+            <img src="./assets/logo-192.png" alt="Dinki" class="sidebar-mobile-logo" />
+            <h1 id="sidebarTitle" class="sidebar-title">Dinki</h1>
+          </div>
+          <div class="header-actions">
+            <button id="hdrAdminBtn" class="icon-btn hidden" title="لوحة المدير" type="button" style="color: #fde68a;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </button>
+            <button id="hdrNewGroupBtn" class="icon-btn" title="مجموعة جديدة" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </button>
+            <button id="hdrNewChatBtn" class="icon-btn" title="محادثة جديدة" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </button>
+            <button id="hdrSettingsBtn" class="icon-btn" title="الإعدادات" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="sidebarSearchWrap" class="search-box-wrap">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="sidebarSearchInput" type="text" placeholder="ابحث عن محادثة أو مستخدم..." />
+          </div>
+        </div>
+
+        <div id="chatFilterChips" class="filter-chips">
+          <button class="chip active" data-filter="all" type="button">الكل</button>
+          <button class="chip" data-filter="unread" type="button">غير مقروءة</button>
+          <button class="chip" data-filter="groups" type="button">المجموعات</button>
+          <button class="chip" data-filter="verified" type="button">الموثقون ✓</button>
+          <button class="chip" data-filter="archived" type="button">المؤرشفة</button>
+        </div>
+
+        <div id="sidebarContent" class="sidebar-scroll"></div>
+
+        <button id="sidebarFab" class="fab" title="بدء محادثة جديدة" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+        </button>
+
+        <div id="sidebarFooter" class="sidebar-footer">جميع الحقوق محفوظة © 2026 عبدالرحمن سعد</div>
+      </aside>
+
+      <!-- Active Chat Panel -->
+      <main id="chatPanel" class="chat-panel wallpaper-doodles-classic">
+        <div id="chatEmptyState" class="chat-empty">
+          <img src="./assets/logo-192.png" alt="Dinki Chat" />
+          <h2 id="emptyBrandHeading">Dinki Chat</h2>
+          <p>أرسل واستقبل الرسائل الفورية، شارك الصور والمقاطع الصوتية، وأجرِ مكالمات صوتية ومرئية بكل سهولة وواقعية.</p>
+          <button id="emptyNewChatBtn" class="btn-primary" style="width: auto; padding: 10px 24px;" type="button">بدء محادثة جديدة</button>
+          <div class="enc-note">
+            <span>🔒</span>
+            <span id="emptyCopyright">جميع الحقوق محفوظة © 2026 عبدالرحمن سعد</span>
+          </div>
+        </div>
+
+        <div id="activeChatView" class="hidden" style="display:flex; flex-direction:column; width:100%; height:100%;">
+          <header class="chat-header">
+            <button id="chatBackBtn" class="icon-btn back-btn" title="رجوع" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div id="chatHeaderAvatar" class="avatar-wrap" style="cursor:pointer;"></div>
+            <div id="chatHeaderInfo" class="chat-header-info">
+              <div id="chatHeaderName" class="chat-header-name"></div>
+              <div id="chatHeaderStatus" class="chat-header-status"></div>
+            </div>
+            <div class="header-actions">
+              <button id="chatVideoCallBtn" class="icon-btn" title="مكالمة فيديو" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </button>
+              <button id="chatAudioCallBtn" class="icon-btn" title="مكالمة صوتية" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </button>
+              <button id="chatSearchBtn" class="icon-btn" title="بحث في المحادثة" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+              <button id="chatInfoBtn" class="icon-btn" title="معلومات المحادثة" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- In-chat search bar -->
+          <div id="inChatSearchBar" class="hidden" style="padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); display:flex; gap:8px; align-items:center;">
+            <input id="inChatSearchInput" class="field-input" type="text" placeholder="ابحث داخل هذه المحادثة..." style="padding:7px 12px;" />
+            <button id="inChatSearchClose" class="btn-secondary" style="padding:6px 10px;" type="button">إغلاق</button>
+          </div>
+
+          <div id="messagesArea" class="messages-area"></div>
+
+          <!-- Reply / Edit Preview Bar -->
+          <div id="replyBar" class="reply-bar hidden">
+            <div class="reply-bar-text">
+              <strong id="replyBarTitle">الرد على رسالة</strong>
+              <span id="replyBarPreview"></span>
+            </div>
+            <button id="replyBarCancel" class="icon-btn" type="button">✕</button>
+          </div>
+
+          <!-- Popovers -->
+          <div id="emojiPopover" class="popover-panel hidden">
+            <div id="emojiGrid" class="emoji-grid"></div>
+          </div>
+
+          <div id="attachPopover" class="popover-panel hidden">
+            <div class="attach-grid">
+              <button class="attach-item" data-attach="image" type="button">
+                <span class="attach-circle" style="background:#bf59cf;">🖼️</span>
+                <span>صورة</span>
+              </button>
+              <button class="attach-item" data-attach="video" type="button">
+                <span class="attach-circle" style="background:#ec407a;">🎬</span>
+                <span>فيديو</span>
+              </button>
+              <button class="attach-item" data-attach="file" type="button">
+                <span class="attach-circle" style="background:#5c6bc0;">📄</span>
+                <span>مستند</span>
+              </button>
+              <button class="attach-item" data-attach="location" type="button">
+                <span class="attach-circle" style="background:#00a884;">📍</span>
+                <span>الموقع</span>
+              </button>
+              <button class="attach-item" data-attach="poll" type="button">
+                <span class="attach-circle" style="background:#f59e0b;">📊</span>
+                <span>استطلاع</span>
+              </button>
+              <button class="attach-item" data-attach="contact" type="button">
+                <span class="attach-circle" style="background:#0284c7;">👤</span>
+                <span>جهة اتصال</span>
+              </button>
+            </div>
+          </div>
+
+          <input id="fileInputHidden" type="file" class="hidden" />
+
+          <!-- Composer -->
+          <footer class="composer">
+            <div class="composer-input-wrap">
+              <button id="emojiToggleBtn" class="icon-btn" style="width:34px;height:34px;color:var(--text-muted);" title="إيموجي" type="button">😊</button>
+              <textarea id="msgInput" class="composer-textarea" rows="1" placeholder="اكتب رسالة..."></textarea>
+              <button id="attachToggleBtn" class="icon-btn" style="width:34px;height:34px;color:var(--text-muted);" title="إرفاق" type="button">📎</button>
+            </div>
+            <button id="sendOrMicBtn" class="composer-send-btn" title="تسجيل صوتي / إرسال" type="button">
+              <span id="sendOrMicIcon">🎤</span>
+            </button>
+          </footer>
+        </div>
+      </main>
+
+      <!-- Info Drawer -->
+      <aside id="infoDrawer" class="info-drawer hidden"></aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="التنقل السفلي">
+      <button class="mob-nav-btn active" data-tab="chats" type="button">
+        <span class="mob-nav-icon">💬</span>
+        <span>الدردشات</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="status" type="button">
+        <span class="mob-nav-icon">⭕</span>
+        <span>التحديثات</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="groups" type="button">
+        <span class="mob-nav-icon">👥</span>
+        <span>المجموعات</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="calls" type="button">
+        <span class="mob-nav-icon">📞</span>
+        <span>المكالمات</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="settings" type="button">
+        <span class="mob-nav-icon">⚙️</span>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Admin Dashboard Fullscreen Modal -->
+  <div id="adminModal" class="admin-modal hidden">
+    <header class="admin-header">
+      <div class="admin-header-brand">
+        <img src="./assets/logo-192.png" alt="Dinki" />
+        <div>
+          <h2>لوحة المدير — Dinki Chat</h2>
+          <span>إشراف كامل • عبدالرحمن سعد</span>
+        </div>
+      </div>
+      <button id="adminCloseBtn" class="btn-secondary" style="background:rgba(255,255,255,0.16);color:#fff;border:none;" type="button">✕ إغلاق والعودة للتطبيق</button>
+    </header>
+    <div class="admin-body">
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-atab="overview" type="button">📊 الإحصائيات والنظام</button>
+        <button class="admin-nav-btn" data-atab="users" type="button">👥 المستخدمين والتوثيق والباند</button>
+        <button class="admin-nav-btn" data-atab="theme" type="button">🎨 الثيمات والخلفيات</button>
+        <button class="admin-nav-btn" data-atab="broadcast" type="button">📢 الإعلانات والرسائل الجماعية</button>
+        <button class="admin-nav-btn" data-atab="moderation" type="button">🛡️ الرقابة والإعدادات</button>
+        <button class="admin-nav-btn" data-atab="reports" type="button">🚩 البلاغات</button>
+        <button class="admin-nav-btn" data-atab="messages" type="button">💬 مراقبة الرسائل</button>
+        <button class="admin-nav-btn" data-atab="branding" type="button">⚙️ الهوية والنسخ الاحتياطي</button>
+        <button class="admin-nav-btn" data-atab="audit" type="button">📜 سجل نشاط الإدارة</button>
+      </nav>
+      <div id="adminContent" class="admin-content"></div>
+    </div>
+  </div>
+
+  <!-- Call Overlay (Voice / Video WebRTC) -->
+  <div id="callOverlay" class="call-overlay hidden">
+    <video id="callRemoteVideo" class="call-video-remote hidden" autoplay playsinline></video>
+    <video id="callLocalVideo" class="call-video-local hidden" autoplay playsinline muted></video>
+    <audio id="callRemoteAudio" autoplay></audio>
+    <div class="call-top">
+      <div class="call-enc">🔒 مكالمة مشفرة • Dinki Chat</div>
+      <h2 id="callPeerName" class="call-peer-name"></h2>
+      <div id="callStateText" class="call-state-text">جاري الاتصال...</div>
+    </div>
+    <div id="callCenterAvatar" class="call-center"></div>
+    <div id="callControls" class="call-controls"></div>
+  </div>
+
+  <!-- Story / Status Viewer -->
+  <div id="storyViewer" class="story-viewer hidden">
+    <div class="story-progress"><div id="storyProgressFill" class="story-progress-fill"></div></div>
+    <div class="story-header">
+      <div id="storyUserMeta" style="display:flex;align-items:center;gap:10px;"></div>
+      <button id="storyCloseBtn" class="icon-btn" style="color:#fff;font-size:22px;" type="button">✕</button>
+    </div>
+    <div id="storyContent" class="story-content"></div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+  <!-- Generic Modal Container -->
+  <div id="modalContainer" class="modal-backdrop hidden"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden"><img id="lightboxImg" src="" alt="معاينة" /></div>
+
+  <!-- Blocker Screen (Ban / Maintenance) -->
+  <div id="blockerScreen" class="blocker-screen hidden">
+    <div class="blocker-card">
+      <img src="./assets/logo-192.png" alt="Dinki" style="width:74px;height:74px;border-radius:18px;margin-bottom:14px;" />
+      <h2 id="blockerTitle" style="margin:0 0 10px;color:var(--danger);">تم حظر الحساب</h2>
+      <p id="blockerText" style="color:var(--text-secondary);line-height:1.7;margin:0 0 20px;"></p>
+      <button id="blockerLogoutBtn" class="btn-primary" type="button">العودة لتسجيل الدخول</button>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js" onerror="window.__DINKI_NO_SOCKET=true;"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
