@@ -17,16 +17,15 @@ npm start
 ثم افتح المتصفح على: `http://localhost:3000`
 
 ## تحميل تطبيق الأندرويد (APK)
-- **تحميل مباشر من GitHub Releases:** https://github.com/morystar15/dinki-chat/releases/download/v1.0.0/DinkiChat.apk
-- المسار داخل المستودع: `downloads/DinkiChat.apk`
+- **تحميل مباشر APK (اضغط للتنزيل فوراً):** https://github.com/morystar15/dinki-chat/raw/main/downloads/DinkiChat.apk
 - رابط التحميل من السيرفر بعد الاستضافة: `/download/dinki-chat.apk`
 - Package: `com.abdelrahmansaad.dinkichat`
 
 > يعمل ملف APK مباشرةً حتى بدون سيرفر (وضع مدمج كامل)، ويمكن ربطه بأي سيرفر مستضاف من داخل: **الإعدادات ← اتصال السيرفر**.
 
 ## النشر على استضافة مجانية (رابط عام دائم)
-1. ارفع مجلد `dinki-chat` إلى مستودع GitHub.
-2. أنشئ Web Service جديد على [Render.com](https://render.com) أو [Railway.app](https://railway.app) واختر المستودع (ملف `render.yaml` و `Dockerfile` جاهزين تلقائياً).
+1. افتح [Render.com](https://render.com) واضغط **New → Blueprint** واختر مستودع `morystar15/dinki-chat` (ملف `render.yaml` و `Dockerfile` جاهزين تلقائياً).
+2. أو استخدم **Railway.app** واختر نفس المستودع.
 3. بعد النشر ستحصل على رابط HTTPS مباشر للموقع ورابط تحميل مباشر للـ APK: `https://YOUR-URL/download/dinki-chat.apk`.
 
 ## أبرز مميزات لوحة المدير (🛡️)
